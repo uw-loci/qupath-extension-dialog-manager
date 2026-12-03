@@ -140,8 +140,9 @@ public class DialogManagerExtension implements QuPathExtension {
         if (owner != null) {
             alert.initOwner(owner);
         }
-        alert.showAndWait();
-        DialogPositionPreferences.markMigrationNoticeShown();
+        alert.initModality(javafx.stage.Modality.NONE);
+        alert.setOnHidden(e -> DialogPositionPreferences.markMigrationNoticeShown());
+        alert.show();
     }
 
     /**
@@ -162,7 +163,7 @@ public class DialogManagerExtension implements QuPathExtension {
         manager.addTargetedTitle("Measurement maps");
 
         // This extension's own dialog (meta!)
-        manager.addTargetedTitle("Dialog Position Manager");
+        manager.addTargetedTitle("Dialog Position Manager - Saved positions");
 
         // Dialogs whose title encodes mutable state (modality, objective, ...)
         // are registered here so every variant collapses onto a single saved

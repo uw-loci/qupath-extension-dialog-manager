@@ -106,7 +106,7 @@ public class DialogManagerUI {
         Stage dialogStage = new Stage();
         dialogStage.initOwner(owner);
         dialogStage.initModality(Modality.NONE);
-        dialogStage.setTitle("Dialog Position Manager");
+        dialogStage.setTitle("Dialog Position Manager - Saved positions");
         dialogStage.setMinWidth(400);
         dialogStage.setMinHeight(300);
 
